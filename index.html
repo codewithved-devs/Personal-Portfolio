@@ -1,19 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="description" content="Vedant Tayade - Computer Engineering Student, Android Developer and Programmer.">
 <meta name="author" content="Vedant Tayade">
+
 <title>Vedant Tayade | Creative Portfolio</title>
 
 <link rel="icon" href="profile.jpeg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
+
+/* ================= ROOT ================= */
+
 :root {
     --purple:#7655e8;
     --orange:#ff875c;
@@ -21,10 +30,12 @@
     --pink:#f4a4c5;
     --green:#b9dfaa;
     --blue:#85d9f5;
+
     --bg:#fffaf5;
     --card:#ffffff;
     --text:#242137;
     --muted:#777487;
+
     --border:rgba(36,33,55,.09);
     --shadow:0 15px 45px rgba(49,35,90,.08);
 }
@@ -37,6 +48,8 @@ body.dark {
     --border:rgba(255,255,255,.1);
     --shadow:0 15px 45px rgba(0,0,0,.25);
 }
+
+/* ================= GLOBAL ================= */
 
 * {
     margin:0;
@@ -140,7 +153,82 @@ section {
     color:white;
 }
 
-/* PRELOADER */
+/* ================= CUSTOM ROUND CURSOR ================= */
+
+@media (pointer:fine) {
+
+    body,
+    a,
+    button,
+    input,
+    textarea {
+        cursor:none;
+    }
+
+    .custom-cursor {
+        position:fixed;
+        top:0;
+        left:0;
+        width:12px;
+        height:12px;
+        background:var(--purple);
+        border-radius:50%;
+        pointer-events:none;
+        z-index:99999;
+        transform:translate(-50%,-50%);
+        transition:
+            width .25s,
+            height .25s,
+            background .25s;
+    }
+
+    .cursor-outline {
+        position:fixed;
+        top:0;
+        left:0;
+        width:38px;
+        height:38px;
+        border:2px solid var(--purple);
+        border-radius:50%;
+        pointer-events:none;
+        z-index:99998;
+        transform:translate(-50%,-50%);
+        transition:
+            width .25s,
+            height .25s,
+            border-color .25s;
+    }
+
+    .custom-cursor.hover {
+        width:18px;
+        height:18px;
+        background:var(--orange);
+    }
+
+    .cursor-outline.hover {
+        width:55px;
+        height:55px;
+        border-color:var(--orange);
+    }
+}
+
+@media (pointer:coarse), (prefers-reduced-motion:reduce) {
+
+    .custom-cursor,
+    .cursor-outline {
+        display:none;
+    }
+
+    body,
+    a,
+    button,
+    input,
+    textarea {
+        cursor:auto;
+    }
+}
+
+/* ================= PRELOADER ================= */
 
 #preloader {
     position:fixed;
@@ -169,10 +257,12 @@ section {
 }
 
 @keyframes spin {
-    to {transform:rotate(360deg);}
+    to {
+        transform:rotate(360deg);
+    }
 }
 
-/* BACKGROUND ANIMATION */
+/* ================= BACKGROUND ================= */
 
 .background-shapes {
     position:fixed;
@@ -217,11 +307,16 @@ section {
 }
 
 @keyframes floatShape {
-    from {transform:translate(0,0) rotate(0);}
-    to {transform:translate(45px,-55px) rotate(180deg);}
+    from {
+        transform:translate(0,0) rotate(0);
+    }
+
+    to {
+        transform:translate(45px,-55px) rotate(180deg);
+    }
 }
 
-/* NAVBAR */
+/* ================= NAVBAR ================= */
 
 header {
     position:fixed;
@@ -307,7 +402,7 @@ header {
     display:none;
 }
 
-/* HERO */
+/* ================= HERO ================= */
 
 .hero {
     min-height:100vh;
@@ -342,7 +437,10 @@ header {
 }
 
 @keyframes pulse {
-    50% {opacity:.3;transform:scale(.8);}
+    50% {
+        opacity:.3;
+        transform:scale(.8);
+    }
 }
 
 .hero h1 {
@@ -412,8 +510,14 @@ header {
 }
 
 @keyframes morph {
-    0%,100% {border-radius:48% 52% 42% 58% / 48% 42% 58% 52%;}
-    50% {border-radius:58% 42% 55% 45% / 40% 58% 42% 60%;}
+
+    0%,100% {
+        border-radius:48% 52% 42% 58% / 48% 42% 58% 52%;
+    }
+
+    50% {
+        border-radius:58% 42% 55% 45% / 40% 58% 42% 60%;
+    }
 }
 
 .profile-frame img {
@@ -446,7 +550,9 @@ header {
 }
 
 @keyframes bob {
-    50% {transform:translateY(-15px) rotate(3deg);}
+    50% {
+        transform:translateY(-15px) rotate(3deg);
+    }
 }
 
 .typing {
@@ -455,7 +561,7 @@ header {
     padding-right:5px;
 }
 
-/* MARQUEE */
+/* ================= MARQUEE ================= */
 
 .marquee {
     background:var(--purple);
@@ -480,16 +586,20 @@ header {
 }
 
 @keyframes marquee {
-    to {transform:translateX(-50%);}
+    to {
+        transform:translateX(-50%);
+    }
 }
 
-/* SCROLL REVEAL ANIMATIONS */
+/* ================= SCROLL ANIMATIONS ================= */
 
 .reveal,
 .reveal-item {
     opacity:0;
     transform:translateY(45px) scale(.97);
-    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.7,.2,1);
 }
 
 .reveal.active,
@@ -498,7 +608,7 @@ header {
     transform:translateY(0) scale(1);
 }
 
-/* ABOUT */
+/* ================= ABOUT ================= */
 
 .about-grid {
     display:grid;
@@ -571,7 +681,7 @@ header {
     margin-right:8px;
 }
 
-/* SKILLS */
+/* ================= SKILLS ================= */
 
 .skills {
     background:color-mix(in srgb,var(--purple) 4%,var(--bg));
@@ -628,7 +738,7 @@ header {
     line-height:1.6;
 }
 
-/* PROJECTS */
+/* ================= PROJECTS ================= */
 
 .projects-grid {
     display:grid;
@@ -719,7 +829,7 @@ header {
     font-weight:800;
 }
 
-/* JOURNEY */
+/* ================= JOURNEY ================= */
 
 .journey {
     background:color-mix(in srgb,var(--orange) 4%,var(--bg));
@@ -811,7 +921,7 @@ header {
     line-height:1.8;
 }
 
-/* CERTIFICATES */
+/* ================= CERTIFICATES ================= */
 
 .certificate-filters {
     display:flex;
@@ -880,7 +990,7 @@ header {
     display:none;
 }
 
-/* CONTACT */
+/* ================= CONTACT ================= */
 
 .contact {
     background:color-mix(in srgb,var(--purple) 5%,var(--bg));
@@ -994,6 +1104,7 @@ header {
     font-size:14px;
     line-height:1.6;
     font-weight:700;
+    margin-bottom:12px;
 }
 
 #submitBtn:disabled {
@@ -1001,7 +1112,7 @@ header {
     cursor:not-allowed;
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
 
 footer {
     padding:30px 0;
@@ -1020,7 +1131,7 @@ footer span {
     font-weight:800;
 }
 
-/* BACK TO TOP */
+/* ================= BACK TO TOP ================= */
 
 #backTop {
     position:fixed;
@@ -1047,7 +1158,7 @@ footer span {
     transform:translateY(0);
 }
 
-/* CERTIFICATE MODAL */
+/* ================= CERTIFICATE MODAL ================= */
 
 .modal {
     position:fixed;
@@ -1083,18 +1194,31 @@ footer span {
 }
 
 @keyframes fadeIn {
-    from {opacity:0;}
-    to {opacity:1;}
+    from {
+        opacity:0;
+    }
+
+    to {
+        opacity:1;
+    }
 }
 
 @keyframes fadeUp {
-    from {opacity:0;transform:translateY(35px);}
-    to {opacity:1;transform:translateY(0);}
+    from {
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
 
 @media(max-width:900px) {
+
     .nav-links {
         position:absolute;
         top:76px;
@@ -1157,6 +1281,7 @@ footer span {
 }
 
 @media(max-width:600px) {
+
     section {
         padding:75px 0;
     }
@@ -1219,6 +1344,7 @@ footer span {
 }
 
 @media(prefers-reduced-motion:reduce) {
+
     *,
     *::before,
     *::after {
@@ -1235,14 +1361,24 @@ footer span {
         transform:none !important;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- CUSTOM CURSOR -->
+
+<div class="custom-cursor"></div>
+<div class="cursor-outline"></div>
+
+<!-- PRELOADER -->
+
 <div id="preloader">
     <div class="loader"></div>
 </div>
+
+<!-- BACKGROUND -->
 
 <div class="background-shapes">
     <div class="shape one"></div>
@@ -1253,11 +1389,15 @@ footer span {
 <!-- NAVBAR -->
 
 <header>
+
     <div class="container navbar">
 
-        <a href="#home" class="logo">VEDANT TAYADE<span>.</span></a>
+        <a href="#home" class="logo">
+            VEDANT TAYADE<span>.</span>
+        </a>
 
         <nav class="nav-links" id="navLinks">
+
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
@@ -1265,9 +1405,11 @@ footer span {
             <a href="#journey">Journey</a>
             <a href="#certificates">Certificates</a>
             <a href="#contact">Contact</a>
+
         </nav>
 
         <div class="nav-actions">
+
             <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
                 <i class="fas fa-moon"></i>
             </button>
@@ -1275,14 +1417,17 @@ footer span {
             <button class="menu-btn" id="menuBtn" aria-label="Open menu">
                 <i class="fas fa-bars"></i>
             </button>
+
         </div>
 
     </div>
+
 </header>
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+
     <div class="container hero-grid">
 
         <div class="hero-content">
@@ -1305,16 +1450,21 @@ footer span {
             </p>
 
             <div class="hero-buttons">
+
                 <a href="#projects" class="btn">
-                    Explore My Work <i class="fas fa-arrow-right"></i>
+                    Explore My Work
+                    <i class="fas fa-arrow-right"></i>
                 </a>
 
                 <a href="Vedant_Tayade_CV.pdf" class="btn btn-outline" download>
-                    <i class="fas fa-download"></i> Download CV
+                    <i class="fas fa-download"></i>
+                    Download CV
                 </a>
+
             </div>
 
             <div class="hero-socials">
+
                 <a href="https://github.com/codewithved-devs" target="_blank" rel="noopener" aria-label="GitHub">
                     <i class="fab fa-github"></i>
                 </a>
@@ -1330,87 +1480,122 @@ footer span {
                 <a href="mailto:tayadevedant02@gmail.com" aria-label="Email">
                     <i class="fas fa-envelope"></i>
                 </a>
+
             </div>
 
         </div>
 
         <div class="hero-image">
+
             <div class="profile-frame">
                 <img src="profile.jpeg" alt="Vedant Tayade">
             </div>
 
             <div class="floating-label label-one">
-                <i class="fas fa-code"></i> Developer
+                <i class="fas fa-code"></i>
+                Developer
             </div>
 
             <div class="floating-label label-two">
                 ✨ Creative Thinker
             </div>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- MARQUEE -->
 
 <div class="marquee">
+
     <div class="marquee-track">
+
         <span>✦ JAVA</span>
         <span>✦ ANDROID DEVELOPMENT</span>
         <span>✦ PYTHON</span>
         <span>✦ WEB DEVELOPMENT</span>
         <span>✦ UI DESIGN</span>
         <span>✦ CREATIVE THINKING</span>
+
         <span>✦ JAVA</span>
         <span>✦ ANDROID DEVELOPMENT</span>
         <span>✦ PYTHON</span>
         <span>✦ WEB DEVELOPMENT</span>
         <span>✦ UI DESIGN</span>
         <span>✦ CREATIVE THINKING</span>
+
     </div>
+
 </div>
 
 <!-- ABOUT -->
 
 <section id="about">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>Get to know me</span>
-            <h2>Little <span class="gradient-text">About Me</span></h2>
-            <p>A little introduction about who I am, what I do and what inspires me.</p>
+
+            <h2>
+                Little <span class="gradient-text">About Me</span>
+            </h2>
+
+            <p>
+                A little introduction about who I am, what I do
+                and what inspires me.
+            </p>
+
         </div>
 
         <div class="about-grid">
 
             <div class="about-visual reveal-item">
+
                 <div class="about-box">
+
                     <div>
+
                         <i class="fas fa-lightbulb"></i>
-                        <h3>Learning.<br>Building.<br>Growing.</h3>
+
+                        <h3>
+                            Learning.<br>
+                            Building.<br>
+                            Growing.
+                        </h3>
+
                     </div>
+
                 </div>
+
             </div>
 
             <div class="about-content reveal-item">
+
                 <h3>Turning curiosity into creativity 🚀</h3>
 
                 <p>
-                    Hello! I'm Vedant Tayade, a Computer Engineering student
-                    at Veloces Campus, Ajeenkya DY Patil University, Pune.
+                    Hello! I'm Vedant Tayade, a Computer Engineering
+                    student at Veloces Campus, Ajeenkya DY Patil
+                    University, Pune.
                 </p>
 
                 <p>
-                    I'm interested in Android development, Java, Python
-                    and designing user-friendly digital experiences.
-                    I enjoy exploring new technologies, experimenting with
-                    ideas and creating projects that solve real problems.
+                    I'm interested in Android development, Java,
+                    Python and designing user-friendly digital
+                    experiences. I enjoy exploring new technologies,
+                    experimenting with ideas and creating projects
+                    that solve real problems.
                 </p>
 
                 <p>
-                    My journey is all about learning something new every day,
-                    improving my technical skills and becoming a better
-                    developer with every project I build.
+                    My journey is all about learning something new
+                    every day, improving my technical skills and
+                    becoming a better developer with every project
+                    I build.
                 </p>
 
                 <div class="about-highlights">
@@ -1438,84 +1623,125 @@ footer span {
                 </div>
 
             </div>
+
         </div>
+
     </div>
+
 </section>
 
 <!-- SKILLS -->
 
 <section class="skills" id="skills">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>What I work with</span>
-            <h2>My <span class="gradient-text">Skills</span></h2>
-            <p>Technologies and skills I'm learning, exploring and using to build projects.</p>
+
+            <h2>
+                My <span class="gradient-text">Skills</span>
+            </h2>
+
+            <p>
+                Technologies and skills I'm learning, exploring
+                and using to build projects.
+            </p>
+
         </div>
 
         <div class="skills-grid">
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-java"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-java"></i>
+                </div>
                 <h3>Java</h3>
                 <p>Object-oriented programming and application development.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-android"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-android"></i>
+                </div>
                 <h3>Android Studio</h3>
                 <p>Building Android applications and mobile experiences.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-python"></i>
+                </div>
                 <h3>Python</h3>
                 <p>Programming fundamentals, logic and problem-solving.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
                 <h3>HTML & CSS</h3>
                 <p>Creating attractive and responsive web pages.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-js"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-js"></i>
+                </div>
                 <h3>JavaScript</h3>
                 <p>Interactive elements and dynamic website experiences.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fas fa-database"></i></div>
+                <div class="skill-icon">
+                    <i class="fas fa-database"></i>
+                </div>
                 <h3>SQLite</h3>
                 <p>Database fundamentals and local data management.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fas fa-palette"></i></div>
+                <div class="skill-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
                 <h3>UI Design</h3>
                 <p>Creative layouts and user-friendly interfaces.</p>
             </div>
 
             <div class="skill-card reveal-item">
-                <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+                <div class="skill-icon">
+                    <i class="fab fa-git-alt"></i>
+                </div>
                 <h3>Git & GitHub</h3>
                 <p>Version control and managing development projects.</p>
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- PROJECTS -->
 
 <section id="projects">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>Things I've created</span>
-            <h2>Featured <span class="gradient-text">Projects</span></h2>
-            <p>A selection of projects where I turn ideas into practical digital experiences.</p>
+
+            <h2>
+                Featured <span class="gradient-text">Projects</span>
+            </h2>
+
+            <p>
+                A selection of projects where I turn ideas into
+                practical digital experiences.
+            </p>
+
         </div>
 
         <div class="projects-grid">
@@ -1523,17 +1749,22 @@ footer span {
             <article class="project-card reveal-item">
 
                 <div class="project-visual vedxplore">
+
                     <span class="project-number">PROJECT 01</span>
+
                     <i class="fas fa-plane-departure"></i>
+
                 </div>
 
                 <div class="project-info">
+
                     <h3>VedXplore – Travel App</h3>
 
                     <p>
-                        VedXplore is a travelling destination booking application
-                        designed to help users explore destinations and manage
-                        their travel experiences through a simple mobile interface.
+                        VedXplore is a travelling destination booking
+                        application designed to help users explore
+                        destinations and manage their travel experiences
+                        through a simple mobile interface.
                     </p>
 
                     <div class="tech-stack">
@@ -1542,23 +1773,30 @@ footer span {
                         <span>XML</span>
                         <span>SQLite</span>
                     </div>
+
                 </div>
+
             </article>
 
             <article class="project-card reveal-item">
 
                 <div class="project-visual portfolio">
+
                     <span class="project-number">PROJECT 02</span>
+
                     <i class="fas fa-laptop-code"></i>
+
                 </div>
 
                 <div class="project-info">
+
                     <h3>Personal Portfolio Website</h3>
 
                     <p>
-                        A personal portfolio website showcasing my introduction,
-                        technical skills, projects, certifications and professional
-                        journey with a creative and responsive design.
+                        A personal portfolio website showcasing my
+                        introduction, technical skills, projects,
+                        certifications and professional journey with
+                        a creative and responsive design.
                     </p>
 
                     <div class="tech-stack">
@@ -1567,164 +1805,282 @@ footer span {
                         <span>JavaScript</span>
                         <span>Responsive Design</span>
                     </div>
+
                 </div>
+
             </article>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- JOURNEY -->
 
 <section class="journey" id="journey">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>My growth story</span>
-            <h2>My <span class="gradient-text">Journey</span></h2>
-            <p>Every step, every experience and every achievement is part of my learning journey.</p>
+
+            <h2>
+                My <span class="gradient-text">Journey</span>
+            </h2>
+
+            <p>
+                Every step, every experience and every achievement
+                is part of my learning journey.
+            </p>
+
         </div>
 
         <div class="timeline">
 
             <div class="timeline-item">
+
                 <div class="timeline-content">
-                    <span class="date">Diploma Journey (2023 - 2026)</span>
+
+                    <span class="date">
+                        Diploma Journey (2023 - 2026)
+                    </span>
+
                     <h3>Computer Engineering</h3>
+
                     <p>
-                        Started my technical journey at Takshashila Polytechnic,
-                        Amravati, building a foundation in computer engineering
-                        and programming.
+                        Started my technical journey at Takshashila
+                        Polytechnic, Amravati, building a foundation
+                        in computer engineering and programming.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="timeline-item">
+
                 <div class="timeline-content">
-                    <span class="date">Industrial Training (2025)</span>
+
+                    <span class="date">
+                        Industrial Training (2025)
+                    </span>
+
                     <h3>Mountreach Solution Pvt. Ltd.</h3>
+
                     <p>
-                        Completed three months of Full Stack Android Development
-                        industrial training under the guidance of Nikhil Shende Sir.
+                        Completed three months of Full Stack Android
+                        Development industrial training under the
+                        guidance of Nikhil Shende Sir.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="timeline-item">
+
                 <div class="timeline-content">
-                    <span class="date">Engineering Journey (2026-2029)</span>
+
+                    <span class="date">
+                        Engineering Journey (2026-2029)
+                    </span>
+
                     <h3>Veloces Campus – ADYPU</h3>
+
                     <p>
-                        Started my Direct Second Year Computer Engineering
-                        journey at Veloces Campus, Ajeenkya DY Patil University,
-                        Pune.
+                        Started my Direct Second Year Computer
+                        Engineering journey at Veloces Campus,
+                        Ajeenkya DY Patil University, Pune.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="timeline-item">
+
                 <div class="timeline-content">
-                    <span class="date">Technical Achievement</span>
+
+                    <span class="date">
+                        Technical Achievement
+                    </span>
+
                     <h3>Pearson IT Specialist – Python</h3>
+
                     <p>
-                        Earned the Python certification with an impressive
-                        score of 997/1000.
+                        Earned the Python certification with an
+                        impressive score of 997/1000.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="timeline-item">
+
                 <div class="timeline-content">
-                    <span class="date">Continuous Learning</span>
+
+                    <span class="date">
+                        Continuous Learning
+                    </span>
+
                     <h3>Exploring New Technologies</h3>
+
                     <p>
-                        Continuing to develop my skills through certifications,
-                        technical projects and hands-on learning experiences.
+                        Continuing to develop my skills through
+                        certifications, technical projects and
+                        hands-on learning experiences.
                     </p>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- CERTIFICATES -->
 
 <section id="certificates">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>Learning never stops</span>
-            <h2>My <span class="gradient-text">Certifications</span></h2>
-            <p>Some milestones that represent my learning, skills and achievements.</p>
+
+            <h2>
+                My <span class="gradient-text">Certifications</span>
+            </h2>
+
+            <p>
+                Some milestones that represent my learning,
+                skills and achievements.
+            </p>
+
         </div>
 
         <div class="certificate-filters reveal">
+
             <button class="filter-btn active" data-filter="all">All</button>
             <button class="filter-btn" data-filter="python">Python</button>
             <button class="filter-btn" data-filter="microsoft">Microsoft</button>
             <button class="filter-btn" data-filter="other">Other</button>
+
         </div>
 
         <div class="certificates-grid">
 
             <div class="certificate-card reveal-item" data-category="python">
+
                 <img src="certificate_python.png" alt="Pearson Python Certificate">
+
                 <h3>IT Specialist – Python</h3>
+
                 <p>Pearson | Score: 997/1000</p>
                 <p>Credential ID: ITS-51558952</p>
+
             </div>
 
             <div class="certificate-card reveal-item" data-category="other">
+
                 <img src="certificate_communicate.png" alt="Professional Communication Certificate">
+
                 <h3>Professional Communication</h3>
+
                 <p>Pearson | Score: 963/1000</p>
                 <p>Credential ID: ITS-51503018</p>
+
             </div>
 
             <div class="certificate-card reveal-item" data-category="microsoft">
+
                 <img src="certificate_ai901.png" alt="Microsoft AI-901 Certificate">
+
                 <h3>Microsoft AI-901</h3>
+
                 <p>Microsoft Certification</p>
                 <p>Score: 950/1000</p>
+
             </div>
 
             <div class="certificate-card reveal-item" data-category="microsoft">
+
                 <img src="certificate_ai agent.png" alt="Microsoft AI Research Agents Certificate">
+
                 <h3>Generate Reports with AI Research Agents</h3>
+
                 <p>Microsoft Applied Skills</p>
                 <p>Credential: A585224FFDDDB49F</p>
-                <a href="https://learn.microsoft.com/en-us/users/vedantkailastayade-8699/credentials/a585224ffdddb49f" target="_blank" rel="noopener" class="gradient-text">Verify Credential ↗</a>
+
+                <a href="https://learn.microsoft.com/en-us/users/vedantkailastayade-8699/credentials/a585224ffdddb49f"
+                   target="_blank"
+                   rel="noopener"
+                   class="gradient-text">
+                    Verify Credential ↗
+                </a>
+
             </div>
 
             <div class="certificate-card reveal-item" data-category="other">
+
                 <img src="certificate_training.png" alt="Android Development Training Certificate">
+
                 <h3>Full Stack Android Development</h3>
+
                 <p>Mountreach Solution Pvt. Ltd.</p>
                 <p>Credential: MSJA-U7V8W9X1-96879021</p>
+
             </div>
 
             <div class="certificate-card reveal-item" data-category="other">
+
                 <img src="certificate_deloitte.png" alt="Deloitte Data Analytics Certificate">
+
                 <h3>Deloitte Data Analytics</h3>
+
                 <p>Forage | Data Analytics</p>
                 <p>Credential: 6a65219ad96effc901af14f1</p>
-                <a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6a652107d3a970278a31512b_1785045435504_completion_certificate.pdf" target="_blank" rel="noopener" class="gradient-text">Verify Certificate ↗</a>
+
+                <a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6a652107d3a970278a31512b_1785045435504_completion_certificate.pdf"
+                   target="_blank"
+                   rel="noopener"
+                   class="gradient-text">
+                    Verify Certificate ↗
+                </a>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
+
     <div class="container">
 
         <div class="section-heading reveal">
+
             <span>Have an idea?</span>
-            <h2>Let's <span class="gradient-text">Connect</span></h2>
-            <p>Have a project, opportunity or just want to say hello? I'd love to hear from you!</p>
+
+            <h2>
+                Let's <span class="gradient-text">Connect</span>
+            </h2>
+
+            <p>
+                Have a project, opportunity or just want to say hello?
+                I'd love to hear from you!
+            </p>
+
         </div>
 
         <div class="contact-grid">
@@ -1734,108 +2090,182 @@ footer span {
                 <h3>Let's create something amazing together! ✨</h3>
 
                 <p>
-                    I'm always interested in learning, connecting with
-                    people and exploring exciting opportunities in technology.
-                    Feel free to reach out!
+                    I'm always interested in learning, connecting
+                    with people and exploring exciting opportunities
+                    in technology. Feel free to reach out!
                 </p>
 
                 <a href="mailto:tayadevedant02@gmail.com" class="contact-card">
+
                     <i class="fas fa-envelope"></i>
+
                     <div>
                         <small>Email Me</small>
                         <strong>tayadevedant02@gmail.com</strong>
                     </div>
+
                 </a>
 
-                <a href="https://www.linkedin.com/in/vedant-tayade-a92a8b359" target="_blank" rel="noopener" class="contact-card">
+                <a href="https://www.linkedin.com/in/vedant-tayade-a92a8b359"
+                   target="_blank"
+                   rel="noopener"
+                   class="contact-card">
+
                     <i class="fab fa-linkedin-in"></i>
+
                     <div>
                         <small>LinkedIn</small>
                         <strong>Connect professionally</strong>
                     </div>
+
                 </a>
 
-                <a href="https://github.com/codewithved-devs" target="_blank" rel="noopener" class="contact-card">
+                <a href="https://github.com/codewithved-devs"
+                   target="_blank"
+                   rel="noopener"
+                   class="contact-card">
+
                     <i class="fab fa-github"></i>
+
                     <div>
                         <small>GitHub</small>
                         <strong>Explore my repositories</strong>
                     </div>
+
                 </a>
 
-                <a href="https://www.instagram.com/its__.veddxz" target="_blank" rel="noopener" class="contact-card">
+                <a href="https://www.instagram.com/its__.veddxz"
+                   target="_blank"
+                   rel="noopener"
+                   class="contact-card">
+
                     <i class="fab fa-instagram"></i>
+
                     <div>
                         <small>Instagram</small>
                         <strong>Follow my journey</strong>
                     </div>
+
                 </a>
 
             </div>
 
-            <!-- WEB3FORMS CONTACT FORM -->
+            <!-- WEB3FORMS -->
 
-            <form class="contact-form reveal-item" id="contactForm">
+            <form class="contact-form" id="contactForm">
 
-                <input type="hidden" name="access_key"
-                       value="43af4578-8509-425f-a842-14c07edd43e7">
+                <input
+                    type="hidden"
+                    name="access_key"
+                    value="43af4578-8509-425f-a842-14c07edd43e7"
+                >
 
-                <input type="hidden" name="subject"
-                       value="New Message from Vedant's Portfolio">
+                <input
+                    type="hidden"
+                    name="subject"
+                    value="New Message from Vedant's Portfolio"
+                >
 
-                <input type="checkbox" name="botcheck"
-                       style="display:none;">
+                <input
+                    type="checkbox"
+                    name="botcheck"
+                    style="display:none;"
+                >
 
                 <h3>Send Me a Message 💌</h3>
 
                 <div class="form-group">
+
                     <label for="name">Your Name</label>
-                    <input type="text" id="name" name="name"
-                           placeholder="Enter your name" required>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="email">Your Email</label>
-                    <input type="email" id="email" name="email"
-                           placeholder="Enter your email" required>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="subjectField">Subject</label>
-                    <input type="text" id="subjectField" name="subject"
-                           placeholder="What's this about?" required>
+
+                    <input
+                        type="text"
+                        id="subjectField"
+                        name="subject"
+                        placeholder="What's this about?"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="message">Your Message</label>
-                    <textarea id="message" name="message"
-                              placeholder="Write your message here..."
-                              required></textarea>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+
                 </div>
 
                 <div id="formStatus" aria-live="polite"></div>
 
                 <button type="submit" class="btn" id="submitBtn">
-                    Send Message <i class="fas fa-paper-plane"></i>
+
+                    Send Message
+                    <i class="fas fa-paper-plane"></i>
+
                 </button>
 
             </form>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- FOOTER -->
 
 <footer>
+
     <div class="container">
+
         <p>
             Designed & Built with ❤️ by
             <span>Vedant Tayade</span>
         </p>
-        <p style="margin-top:9px;">© <span id="year"></span> All Rights Reserved.</p>
+
+        <p style="margin-top:9px;">
+            © <span id="year"></span> All Rights Reserved.
+        </p>
+
     </div>
+
 </footer>
+
+<!-- BACK TO TOP -->
 
 <button id="backTop" aria-label="Back to top">
     <i class="fas fa-arrow-up"></i>
@@ -1844,27 +2274,38 @@ footer span {
 <!-- CERTIFICATE MODAL -->
 
 <div class="modal" id="certificateModal">
-    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+    <button class="modal-close" id="modalClose" aria-label="Close">
+        &times;
+    </button>
+
     <img src="" id="modalImage" alt="Certificate preview">
+
 </div>
 
 <script>
 
-/* PRELOADER */
+/* ================= PRELOADER ================= */
 
 window.addEventListener("load", () => {
+
     document.getElementById("preloader").classList.add("hide");
-});
 
-window.addEventListener("load", () => {
     setTimeout(() => {
         document.getElementById("preloader").style.display = "none";
     }, 600);
+
 });
 
-/* TYPING EFFECT */
+/* ================= TYPING EFFECT ================= */
 
-const words = ["Reality.", "Creativity.", "Innovation.", "Possibilities."];
+const words = [
+    "Reality.",
+    "Creativity.",
+    "Innovation.",
+    "Possibilities."
+];
+
 const typingElement = document.getElementById("typing");
 
 let wordIndex = 0;
@@ -1872,6 +2313,7 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+
     const currentWord = words[wordIndex];
 
     if (deleting) {
@@ -1880,127 +2322,254 @@ function typeEffect() {
         charIndex++;
     }
 
-    typingElement.textContent = currentWord.substring(0, charIndex);
+    typingElement.textContent =
+        currentWord.substring(0,charIndex);
 
     let speed = deleting ? 60 : 110;
 
     if (!deleting && charIndex === currentWord.length) {
+
         deleting = true;
         speed = 1300;
+
     } else if (deleting && charIndex === 0) {
+
         deleting = false;
         wordIndex = (wordIndex + 1) % words.length;
         speed = 350;
+
     }
 
-    setTimeout(typeEffect, speed);
+    setTimeout(typeEffect,speed);
+
 }
 
 typeEffect();
 
-/* MOBILE MENU */
+/* ================= CUSTOM ROUND CURSOR ================= */
+
+const cursor = document.querySelector(".custom-cursor");
+const cursorOutline = document.querySelector(".cursor-outline");
+
+const finePointer = window.matchMedia("(pointer:fine)").matches;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion:reduce)"
+).matches;
+
+if (finePointer && !reducedMotion) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let outlineX = 0;
+    let outlineY = 0;
+
+    let cursorVisible = false;
+
+    document.addEventListener("mousemove", (event) => {
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
+        cursor.style.left = mouseX + "px";
+        cursor.style.top = mouseY + "px";
+
+        if (!cursorVisible) {
+
+            outlineX = mouseX;
+            outlineY = mouseY;
+
+            cursorOutline.style.left = outlineX + "px";
+            cursorOutline.style.top = outlineY + "px";
+
+            cursorVisible = true;
+
+        }
+
+    });
+
+    function animateCursor() {
+
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+
+        cursorOutline.style.left = outlineX + "px";
+        cursorOutline.style.top = outlineY + "px";
+
+        requestAnimationFrame(animateCursor);
+
+    }
+
+    animateCursor();
+
+    const hoverElements = document.querySelectorAll(
+        "a, button, input, textarea, .certificate-card, .project-card, .skill-card, .timeline-content"
+    );
+
+    hoverElements.forEach(element => {
+
+        element.addEventListener("mouseenter", () => {
+
+            cursor.classList.add("hover");
+            cursorOutline.classList.add("hover");
+
+        });
+
+        element.addEventListener("mouseleave", () => {
+
+            cursor.classList.remove("hover");
+            cursorOutline.classList.remove("hover");
+
+        });
+
+    });
+
+    document.addEventListener("mouseleave", () => {
+
+        cursor.style.opacity = "0";
+        cursorOutline.style.opacity = "0";
+
+    });
+
+    document.addEventListener("mouseenter", () => {
+
+        cursor.style.opacity = "1";
+        cursorOutline.style.opacity = "1";
+
+    });
+
+}
+
+/* ================= MOBILE MENU ================= */
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click", () => {
+
     navLinks.classList.toggle("open");
 
     const icon = menuBtn.querySelector("i");
 
     icon.classList.toggle("fa-bars");
     icon.classList.toggle("fa-xmark");
+
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("open");
 
         menuBtn.querySelector("i").classList.add("fa-bars");
         menuBtn.querySelector("i").classList.remove("fa-xmark");
+
     });
+
 });
 
-/* DARK / LIGHT MODE */
+/* ================= DARK / LIGHT MODE ================= */
 
 const themeBtn = document.getElementById("themeBtn");
 
 if (localStorage.getItem("portfolioTheme") === "dark") {
+
     document.body.classList.add("dark");
+
     themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+
 }
 
 themeBtn.addEventListener("click", () => {
+
     document.body.classList.toggle("dark");
 
     const isDark = document.body.classList.contains("dark");
 
-    localStorage.setItem("portfolioTheme", isDark ? "dark" : "light");
+    localStorage.setItem(
+        "portfolioTheme",
+        isDark ? "dark" : "light"
+    );
 
     themeBtn.innerHTML = isDark
         ? '<i class="fas fa-sun"></i>'
         : '<i class="fas fa-moon"></i>';
+
 });
 
-/* FULL WEBSITE SCROLL ANIMATIONS */
+/* ================= SCROLL REVEAL ================= */
 
 const animatedElements = document.querySelectorAll(
-    ".reveal, .reveal-item, .timeline-item"
+    ".reveal, .reveal-item"
 );
 
-const revealObserver = new IntersectionObserver((entries, observer) => {
+const revealObserver = new IntersectionObserver(
+    (entries,observer) => {
 
-    entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+            if (entry.isIntersecting) {
 
-            entry.target.classList.add(
-                entry.target.classList.contains("reveal")
-                    ? "active"
-                    : "show"
-            );
+                if (entry.target.classList.contains("reveal")) {
 
-            observer.unobserve(entry.target);
-        }
+                    entry.target.classList.add("active");
 
-    });
+                } else {
 
-}, {
-    threshold:0.08,
-    rootMargin:"0px 0px -40px 0px"
-});
+                    entry.target.classList.add("show");
 
-animatedElements.forEach((element, index) => {
+                }
 
-    element.style.transitionDelay = `${(index % 4) * 100}ms`;
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold:0.08,
+        rootMargin:"0px 0px -40px 0px"
+    }
+);
+
+animatedElements.forEach((element,index) => {
+
+    element.style.transitionDelay =
+        `${(index % 4) * 100}ms`;
 
     revealObserver.observe(element);
 
 });
 
-/* JOURNEY TIMELINE ANIMATION */
+/* ================= JOURNEY TIMELINE ================= */
 
 const timelineItems = document.querySelectorAll(".timeline-item");
 
-const timelineObserver = new IntersectionObserver((entries, observer) => {
+const timelineObserver = new IntersectionObserver(
+    (entries,observer) => {
 
-    entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+            if (entry.isIntersecting) {
 
-            entry.target.classList.add("show");
+                entry.target.classList.add("show");
 
-            observer.unobserve(entry.target);
+                observer.unobserve(entry.target);
 
-        }
+            }
 
-    });
+        });
 
-}, {
-    threshold:0.15
-});
+    },
+    {
+        threshold:0.15
+    }
+);
 
-timelineItems.forEach((item, index) => {
+timelineItems.forEach((item,index) => {
 
     item.style.transitionDelay = `${index * 150}ms`;
 
@@ -2008,22 +2577,27 @@ timelineItems.forEach((item, index) => {
 
 });
 
-/* CERTIFICATE FILTER */
+/* ================= CERTIFICATE FILTER ================= */
 
 const filterButtons = document.querySelectorAll(".filter-btn");
-const certificateCards = document.querySelectorAll(".certificate-card");
+
+const certificateCards = document.querySelectorAll(
+    ".certificate-card"
+);
 
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-        filterButtons.forEach(btn => btn.classList.remove("active"));
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
 
         button.classList.add("active");
 
         const filter = button.dataset.filter;
 
-        certificateCards.forEach((card, index) => {
+        certificateCards.forEach((card,index) => {
 
             const category = card.dataset.category;
 
@@ -2034,7 +2608,7 @@ filterButtons.forEach(button => {
 
                 setTimeout(() => {
                     card.classList.add("show");
-                }, index * 80);
+                },index * 80);
 
             } else {
 
@@ -2048,10 +2622,12 @@ filterButtons.forEach(button => {
 
 });
 
-/* CERTIFICATE IMAGE POPUP */
+/* ================= CERTIFICATE POPUP ================= */
 
 const modal = document.getElementById("certificateModal");
+
 const modalImage = document.getElementById("modalImage");
+
 const modalClose = document.getElementById("modalClose");
 
 document.querySelectorAll(".certificate-card img").forEach(img => {
@@ -2067,29 +2643,37 @@ document.querySelectorAll(".certificate-card img").forEach(img => {
 });
 
 modalClose.addEventListener("click", () => {
+
     modal.classList.remove("open");
+
 });
 
-modal.addEventListener("click", event => {
+modal.addEventListener("click",event => {
 
     if (event.target === modal) {
+
         modal.classList.remove("open");
+
     }
 
 });
 
-document.addEventListener("keydown", event => {
+document.addEventListener("keydown",event => {
 
     if (event.key === "Escape") {
+
         modal.classList.remove("open");
+
     }
 
 });
 
-/* WEB3FORMS CONTACT FORM */
+/* ================= WEB3FORMS CONTACT ================= */
 
 const contactForm = document.getElementById("contactForm");
+
 const submitBtn = document.getElementById("submitBtn");
+
 const formStatus = document.getElementById("formStatus");
 
 contactForm.addEventListener("submit", async function(event) {
@@ -2102,6 +2686,7 @@ contactForm.addEventListener("submit", async function(event) {
         'Sending... <i class="fas fa-spinner fa-spin"></i>';
 
     formStatus.textContent = "";
+
     formStatus.style.color = "var(--muted)";
 
     const formData = new FormData(contactForm);
@@ -2142,7 +2727,7 @@ contactForm.addEventListener("submit", async function(event) {
         formStatus.textContent =
             "Sorry! Something went wrong. Please try again.";
 
-        console.error("Web3Forms error:", error);
+        console.error("Web3Forms error:",error);
 
     } finally {
 
@@ -2155,13 +2740,16 @@ contactForm.addEventListener("submit", async function(event) {
 
 });
 
-/* BACK TO TOP */
+/* ================= BACK TO TOP ================= */
 
 const backTop = document.getElementById("backTop");
 
 window.addEventListener("scroll", () => {
 
-    backTop.classList.toggle("show", window.scrollY > 450);
+    backTop.classList.toggle(
+        "show",
+        window.scrollY > 450
+    );
 
 });
 
@@ -2174,9 +2762,10 @@ backTop.addEventListener("click", () => {
 
 });
 
-/* ACTIVE NAV LINK */
+/* ================= ACTIVE NAVIGATION ================= */
 
 const sections = document.querySelectorAll("section[id]");
+
 const navItems = document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", () => {
@@ -2188,7 +2777,9 @@ window.addEventListener("scroll", () => {
         const sectionTop = section.offsetTop - 150;
 
         if (window.scrollY >= sectionTop) {
+
             current = section.getAttribute("id");
+
         }
 
     });
@@ -2198,14 +2789,16 @@ window.addEventListener("scroll", () => {
         link.classList.remove("active");
 
         if (link.getAttribute("href") === "#" + current) {
+
             link.classList.add("active");
+
         }
 
     });
 
 });
 
-/* FOOTER YEAR */
+/* ================= FOOTER YEAR ================= */
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
